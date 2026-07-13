@@ -1,0 +1,992 @@
+/* CSS Reset and Variables */
+:root {
+  --primary-color: #0f62ac;
+  --primary-hover: #0b4f8d;
+  --secondary-color: #083b66;
+  --background-color: #f4f7fa;
+  --card-background: #ffffff;
+  --text-dark: #223344;
+  --text-light: #667788;
+  --success-color: #2e7d32;
+  --success-bg: #e8f5e9;
+  --danger-color: #d32f2f;
+  --danger-bg: #ffebee;
+  --badge-blue-bg: #e3f2fd;
+  --badge-blue-text: #0d47a1;
+  --border-color: #e0e5eb;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background-color);
+  color: var(--text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Layout Utilities */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Header Styles */
+.header {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 0.9rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.header-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  transition: var(--transition);
+  opacity: 0.9;
+}
+
+.header-link:hover, .header-link.active {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Landing Page Grid */
+.landing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+@media (max-width: 968px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.landing-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.landing-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--secondary-color);
+}
+
+.landing-desc {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.landing-right img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.08));
+}
+
+/* Authentication Cards */
+.auth-card {
+  background-color: var(--card-background);
+  border-radius: 12px;
+  padding: 2.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  max-width: 440px;
+  width: 100%;
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  color: #1a2b3c;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--text-light);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(15, 98, 172, 0.15);
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.auth-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.auth-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard Columns */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar Trending stocks */
+.trending-sidebar {
+  background-color: var(--card-background);
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  align-self: start;
+}
+
+.trending-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.trending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.stock-card {
+  background-color: #fafbfc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.stock-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: #cbd5e0;
+}
+
+.stock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stock-card-name {
+  font-size: 0.75rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.stock-card-label {
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+.stock-card-symbol {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.stock-card-values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.stock-card-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stock-card-change {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.stock-card-change.positive {
+  color: var(--success-color);
+}
+
+.stock-card-change.negative {
+  color: var(--danger-color);
+}
+
+/* Watchlist & Search Container */
+.main-dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboard-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.search-container {
+  position: relative;
+  max-width: 320px;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  color: var(--text-dark);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(15, 98, 172, 0.1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+
+/* Watchlist Table/Card List */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.watchlist-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.watchlist-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+}
+
+.nasdaq-badge {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.watchlist-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.watchlist-label {
+  font-size: 0.75rem;
+  color: #718096;
+  margin-bottom: 0.2rem;
+}
+
+.watchlist-val {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.watchlist-val.symbol {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.watchlist-val.price {
+  font-weight: 600;
+}
+
+.watchlist-val.change.positive {
+  color: var(--success-color);
+  font-weight: 600;
+}
+.watchlist-val.change.negative {
+  color: var(--danger-color);
+  font-weight: 600;
+}
+
+.view-chart-btn {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.view-chart-btn:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-1px);
+}
+
+.watchlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.watchlist-remove-btn {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watchlist-remove-btn:hover {
+  color: var(--danger-color);
+}
+
+/* My Account / Profile Screen */
+.account-title {
+  font-size: 2.1rem;
+  margin-bottom: 1.5rem;
+  color: var(--secondary-color);
+}
+
+.account-card {
+  background-color: #f0f4f9;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+}
+
+.account-username {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.balance-box {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.balance-label {
+  font-size: 0.75rem;
+  color: #718096;
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.balance-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.balance-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid #4a6fff;
+  color: #4a6fff;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.btn-secondary:hover {
+  background-color: #f0f4ff;
+  border-color: #2b55ff;
+  color: #2b55ff;
+}
+
+.btn-primary {
+  background-color: #3b5bdb;
+  color: white;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+  background-color: #2b45b5;
+}
+
+/* Lists and tables */
+.transactions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.transaction-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1.5fr;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.transaction-label {
+  font-size: 0.75rem;
+  color: #718096;
+  margin-bottom: 0.15rem;
+}
+
+.transaction-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.transaction-val.amount {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.transaction-val.action {
+  font-weight: 600;
+}
+
+.transaction-val.time {
+  color: #718096;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+/* Portfolio List */
+.portfolio-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 1.2fr 1fr;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  gap: 0.8rem;
+}
+
+.portfolio-card.header-card {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  font-weight: 600;
+  color: #718096;
+  padding-bottom: 0.2rem;
+}
+
+/* Order List (History) */
+.order-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 1fr 1.2fr 1fr;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  gap: 0.8rem;
+}
+
+.order-badge {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-align: center;
+  display: inline-block;
+}
+
+.status-badge {
+  color: var(--success-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Chart and Trading Screen */
+.trading-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2rem;
+}
+
+@media (max-width: 968px) {
+  .trading-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-section {
+  background-color: var(--card-background);
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.chart-ticker {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.chart-controls {
+  display: flex;
+  gap: 0.8rem;
+  color: #718096;
+}
+
+.chart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #718096;
+  transition: var(--transition);
+}
+
+.chart-btn:hover {
+  color: var(--primary-color);
+}
+
+.chart-canvas-container {
+  height: 380px;
+  position: relative;
+  background-color: #fafbfc;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+}
+
+.trading-form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.trading-action-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.action-select-btn {
+  padding: 0.8rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.action-select-btn.buy {
+  background-color: #eceffe;
+  border: 2px solid #3b5bdb;
+  color: #3b5bdb;
+}
+
+.action-select-btn.buy.active {
+  background-color: #3b5bdb;
+  border-color: #3b5bdb;
+  color: white;
+}
+
+.action-select-btn.sell {
+  background-color: #fef0f0;
+  border: 2px solid #f03e3e;
+  color: #f03e3e;
+}
+
+.action-select-btn.sell.active {
+  background-color: #f03e3e;
+  border-color: #f03e3e;
+  color: white;
+}
+
+.trading-form-card {
+  background-color: var(--card-background);
+  border-radius: 12px;
+  padding: 1.8rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.btn-trade-execute {
+  width: 100%;
+  padding: 0.85rem;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 0.5rem;
+}
+
+.btn-trade-execute.buy {
+  background-color: #12b886;
+}
+
+.btn-trade-execute.buy:hover {
+  background-color: #0ca678;
+}
+
+.btn-trade-execute.sell {
+  background-color: #fa5252;
+}
+
+.btn-trade-execute.sell:hover {
+  background-color: #f03e3e;
+}
+
+.total-price-readonly {
+  background-color: #f1f3f5;
+  color: #495057;
+  cursor: not-allowed;
+  font-weight: 600;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--card-background);
+  border-radius: 12px;
+  padding: 2.2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.modal-close {
+  position: absolute;
+  right: 1.2rem;
+  top: 1.2rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #a0aec0;
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  color: var(--danger-color);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* Admin Screen Layout */
+.admin-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.admin-card.users {
+  grid-template-columns: 1.5fr 1.2fr 1.5fr 1fr;
+}
+
+.admin-card.orders {
+  grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1fr 1fr 1fr 1.2fr 1fr;
+}
+
+.admin-card.transactions {
+  grid-template-columns: 1.2fr 1fr 1fr 1.2fr 1.5fr;
+}
+
+.admin-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.admin-val {
+  font-size: 0.9rem;
+  color: #2d3748;
+}
+
+.admin-val.bold {
+  font-weight: 600;
+}
+
+.admin-val.id-link {
+  color: #2b6cb0;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+/* Alerts */
+.alert {
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.alert-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-color);
+  border: 1px solid rgba(211, 47, 47, 0.2);
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  color: var(--success-color);
+  border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-light);
+  background-color: var(--card-background);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}

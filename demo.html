@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB Stocks - Interactive Preview Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS Styling System */
+    :root {
+      --primary-color: #0f62ac;
+      --primary-hover: #0b4f8d;
+      --secondary-color: #083b66;
+      --background-color: #f4f7fa;
+      --card-background: #ffffff;
+      --text-dark: #223344;
+      --text-light: #667788;
+      --success-color: #2e7d32;
+      --success-bg: #e8f5e9;
+      --danger-color: #d32f2f;
+      --danger-bg: #ffebee;
+      --badge-blue-bg: #e3f2fd;
+      --badge-blue-text: #0d47a1;
+      --border-color: #e0e5eb;
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--background-color);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--secondary-color);
+    }
+
+    .app-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .header-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      transition: var(--transition);
+      opacity: 0.9;
+      cursor: pointer;
+    }
+
+    .header-link:hover, .header-link.active {
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Banners */
+    .demo-banner {
+      background-color: #feebc8;
+      color: #c05621;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 1px solid #fbd38d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .exit-demo-btn {
+      background-color: #dd6b20;
+      color: #fff;
+      border: none;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Landing grid */
+    .landing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2rem 0;
+    }
+
+    @media (max-width: 968px) {
+      .landing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .landing-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .landing-title {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .landing-desc {
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+
+    /* Auth card */
+    .auth-card {
+      background-color: var(--card-background);
+      border-radius: 12px;
+      padding: 2.2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .auth-title {
+      font-size: 1.7rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text-light);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    /* Dashboard columns */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trending-sidebar {
+      background-color: var(--card-background);
+      border-radius: 10px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trending-title {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .trending-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .stock-card {
+      background-color: #fafbfc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .stock-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stock-card-name {
+      font-size: 0.75rem;
+      color: var(--primary-color);
+      font-weight: 500;
+      max-width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stock-card-symbol {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stock-card-price {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stock-card-change {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .stock-card-change.positive { color: var(--success-color); }
+    .stock-card-change.negative { color: var(--danger-color); }
+
+    /* Watchlist search */
+    .dashboard-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+    }
+
+    .search-container {
+      position: relative;
+      max-width: 300px;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.2rem;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .search-icon-svg {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    /* Cards */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .watchlist-card {
+      background-color: var(--card-background);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nasdaq-badge {
+      background-color: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .watchlist-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .watchlist-label {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-bottom: 0.1rem;
+    }
+
+    .watchlist-val {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .watchlist-val.symbol { font-weight: 700; }
+    .watchlist-val.price { font-weight: 600; }
+
+    .view-chart-btn {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .view-chart-btn:hover { background-color: #0b5ed7; }
+
+    /* Account / Profile */
+    .account-card {
+      background-color: #f0f4f9;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .account-username {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .balance-box {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border-color);
+    }
+
+    .balance-amount {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .balance-actions {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #4a6fff;
+      color: #4a6fff;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      background-color: #3b5bdb;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .transaction-card {
+      background-color: var(--card-background);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.9rem 1.4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr 1.5fr;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Trading screen */
+    .trading-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+    }
+
+    @media (max-width: 968px) {
+      .trading-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-section {
+      background-color: var(--card-background);
+      border-radius: 10px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-ticker {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .chart-canvas-container {
+      height: 360px;
+      background-color: #fafbfc;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .trading-action-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .action-select-btn {
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+      text-align: center;
+      background-color: #e2e8f0;
+      color: #4a5568;
+    }
+
+    .action-select-btn.buy.active {
+      background-color: #3b5bdb;
+      color: white;
+    }
+
+    .action-select-btn.sell.active {
+      background-color: #f03e3e;
+      color: white;
+    }
+
+    .trading-form-card {
+      background-color: var(--card-background);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-trade-execute {
+      width: 100%;
+      padding: 0.8rem;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .btn-trade-execute.buy { background-color: #12b886; }
+    .btn-trade-execute.sell { background-color: #fa5252; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background-color: var(--card-background);
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 1.2rem;
+      top: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #a0aec0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    /* Admin layouts */
+    .admin-card {
+      background-color: var(--card-background);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .admin-card.users { grid-template-columns: 1.5fr 1.2fr 1.5fr 1fr; }
+    .admin-card.orders { grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1fr 1fr 1fr 1.2fr 1fr; }
+    .admin-card.transactions { grid-template-columns: 1.2fr 1fr 1fr 1.2fr 1.5fr; }
+
+    .admin-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .admin-val {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .admin-val.id-link {
+      color: #2b6cb0;
+      font-family: monospace;
+      font-size: 0.82rem;
+    }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .alert-danger { background-color: var(--danger-bg); color: var(--danger-color); }
+    .alert-success { background-color: var(--success-bg); color: var(--success-color); }
+    
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-light);
+      background-color: var(--card-background);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- 1. HEADER (HIDDEN IN LANDING) -->
+    <header class="header" id="main-header" style="display: none;">
+      <div class="header-logo" onclick="navigateTo('dashboard')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style="margin-right: 0.4rem;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        <span id="logo-text">SB Stocks</span>
+      </div>
+      <nav class="header-nav" id="nav-links">
+        <!-- Filled by JS -->
+      </nav>
+    </header>
+
+    <!-- 2. DEMO WARNING BANNER -->
+    <div class="demo-banner" id="demo-banner" style="display: none;">
+      <span>Interactive Demo Mode: Data is saved to local storage. Click links above to navigate.</span>
+      <button class="exit-demo-btn" onclick="exitDemoMode()">Exit Demo</button>
+    </div>
+
+    <!-- MAIN CONTENT VIEW CONTAINER -->
+    <main class="main-content" id="main-view-container">
+
+      <!-- ============================================== -->
+      <!-- VIEW: LANDING / LOGIN -->
+      <!-- ============================================== -->
+      <section id="view-landing" class="landing-grid">
+        <div class="landing-left">
+          <h1 class="landing-title">SB Stock Trading</h1>
+          <p class="landing-desc">
+            Experience seamless stock market trading with our user-friendly platform,
+            offering real-time data, advanced analytics, and swift execution to empower
+            traders and investors alike.
+          </p>
+          
+          <div class="auth-card">
+            <h2 class="auth-title">Login</h2>
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+              <input class="form-input" placeholder="Email address" value="hola@gmail.com" id="login-email" />
+              <input class="form-input" type="password" placeholder="Password" value="password" id="login-pass" />
+              <button class="auth-btn" onclick="submitLogin()">Sign in</button>
+
+              <div style="border-top: 1px solid #cbd5e1; margin-top: 1rem; padding-top: 1rem;">
+                <span style="font-size: 0.76rem; color: #718096; display: block; text-align: center; margin-bottom: 0.5rem; fontWeight: 600;">Or Launch Interactive Preview:</span>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                  <button class="btn-primary" onclick="launchDemo('user')" style="background-color: #f0f4f9; border: 1px solid #cbd5e1; color: #0f62ac; font-weight: 700;">User Demo</button>
+                  <button class="btn-primary" onclick="launchDemo('admin')" style="background-color: #f0f4f9; border: 1px solid #cbd5e1; color: #0f62ac; font-weight: 700;">Admin Demo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-right" style="display: flex; justifyContent: center;">
+          <svg viewBox="0 0 600 500" width="100%" height="auto">
+            <defs>
+              <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="2" dy="6" stdDeviation="4" floodOpacity="0.1" /></filter>
+            </defs>
+            <g opacity="0.1" stroke="#4a5568" strokeWidth="1">
+              <line x1="50" y1="50" x2="550" y2="50" /><line x1="50" y1="150" x2="550" y2="150" /><line x1="50" y1="250" x2="550" y2="250" /><line x1="50" y1="350" x2="550" y2="350" /><line x1="50" y1="450" x2="550" y2="450" />
+            </g>
+            <rect x="300" y="380" width="60" height="70" fill="#bee3f8" filter="url(#shadow)" />
+            <rect x="360" y="300" width="60" height="150" fill="#90cdf4" filter="url(#shadow)" />
+            <rect x="420" y="220" width="60" height="230" fill="#4fd1c5" filter="url(#shadow)" />
+            <rect x="480" y="140" width="60" height="310" fill="#319795" filter="url(#shadow)" />
+            
+            <path d="M280,410 C320,380 390,260 490,120" fill="none" stroke="#2b6cb0" strokeWidth="8" strokeLinecap="round" />
+            <polygon points="490,110 502,130 480,128" fill="#2b6cb0" />
+            <circle cx="450" cy="190" r="10" fill="#2d3748" />
+            <path d="M438,205 Q450,212 462,205 L456,230 L444,230 Z" fill="#2b6cb0" />
+            <circle cx="330" cy="350" r="10" fill="#2d3748" />
+            <path d="M318,365 Q330,372 342,365 L336,390 L324,390 Z" fill="#319795" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: USER DASHBOARD -->
+      <!-- ============================================== -->
+      <section id="view-dashboard" class="dashboard-layout" style="display: none;">
+        <aside class="trending-sidebar">
+          <h2 class="trending-title">Trending stocks</h2>
+          <div class="trending-list" id="trending-list-container">
+            <!-- Rendered by JS -->
+          </div>
+        </aside>
+
+        <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div class="dashboard-header-row">
+            <h2 class="section-title" id="watchlist-title">Watchlist</h2>
+            <div class="search-container">
+              <span class="search-icon-svg">🔍</span>
+              <input class="search-input" placeholder="Enter Stock Symbol...." id="watchlist-search" oninput="onSearchWatchlist(this.value)" />
+            </div>
+          </div>
+          <div class="card-list" id="watchlist-cards-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: TRADING DETAIL & CANVAS CHART -->
+      <!-- ============================================== -->
+      <section id="view-trading" class="trading-layout" style="display: none;">
+        <div class="chart-section">
+          <div class="chart-header">
+            <h1 class="chart-ticker" id="trading-symbol-header">TSLA NASDAQ</h1>
+            <div style="display: flex; gap: 0.6rem; color: #718096; font-size: 0.9rem; cursor: pointer;">
+              <span>➕</span><span>➖</span><span>🔍</span><span onclick="navigateTo('dashboard')">🏠</span><span>⚙️</span>
+            </div>
+          </div>
+          <div class="chart-canvas-container" style="position: relative;">
+            <canvas id="stock-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+            <div id="chart-tooltip" style="position: absolute; display: none; background-color: white; border: 1px solid #cbd5e1; padding: 0.4rem 0.6rem; borderRadius: 4px; fontSize: 0.75rem; pointer-events: none; z-index: 10; box-shadow: var(--shadow-sm); color: #475569;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="trading-action-selector">
+            <button class="action-select-btn buy active" id="action-buy-tab" onclick="setTradingAction('Buy')">Buy @ $0.00</button>
+            <button class="action-select-btn sell" id="action-sell-tab" onclick="setTradingAction('Sell')">Sell @ $0.00</button>
+          </div>
+
+          <div class="trading-form-card">
+            <div class="form-group">
+              <label class="form-label">Product type</label>
+              <select class="form-input" id="trade-product-type" style="background-color: white;">
+                <option value="Intraday">Intraday</option>
+                <option value="Delivery">Delivery</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Quantity</label>
+              <input class="form-input" type="number" value="0" min="0" id="trade-qty" oninput="calculateTradeTotal(this.value)" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Total price</label>
+              <input class="form-input total-price-readonly" value="$ 0.00" readonly id="trade-total-price" />
+            </div>
+
+            <button class="btn-trade-execute buy" id="trade-submit-btn" onclick="submitTradeOrder()">Buy now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: USER PORTFOLIO holdings -->
+      <!-- ============================================== -->
+      <section id="view-portfolio" style="display: none;">
+        <div class="dashboard-header-row">
+          <div>
+            <h2 class="section-title">My Portfolio</h2>
+            <span style="font-size: 0.95rem; color: #4a5568; font-weight: 500;">
+              Total Holdings Value: <strong style="color: #0f62ac;" id="portfolio-total-value">$ 0.00</strong>
+            </span>
+          </div>
+          <div class="search-container">
+            <span class="search-icon-svg">🔍</span>
+            <input class="search-input" placeholder="Enter Stock Symbol...." oninput="onSearchPortfolio(this.value)" />
+          </div>
+        </div>
+        <div class="card-list" id="portfolio-cards-container">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: USER ORDERS LOG (HISTORY) -->
+      <!-- ============================================== -->
+      <section id="view-history" style="display: none;">
+        <div class="dashboard-header-row">
+          <h2 class="section-title">My Orders</h2>
+        </div>
+        <div class="card-list" id="history-cards-container">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: PROFILE / MY ACCOUNT -->
+      <!-- ============================================== -->
+      <section id="view-profile" style="display: none;">
+        <h1 class="section-title" style="margin-bottom: 1.5rem;">My Account</h1>
+        
+        <div class="account-card">
+          <div class="account-username" id="profile-username">username</div>
+          <div class="balance-box">
+            <div>
+              <div class="watchlist-label">Trading balance</div>
+              <div class="balance-amount" id="profile-balance">$ 0.00</div>
+            </div>
+            <div class="balance-actions">
+              <button class="btn-secondary" onclick="openFundModal('Deposit')">Add Funds</button>
+              <button class="btn-secondary" onclick="openFundModal('Withdraw')">Withdraw</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.8rem;">Transactions</h2>
+          <div class="card-list" id="profile-txs-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: ADMIN USERS TABLE -->
+      <!-- ============================================== -->
+      <section id="view-admin-users" style="display: none;">
+        <div class="dashboard-header-row">
+          <h2 class="section-title">All users</h2>
+        </div>
+        <div class="card-list" id="admin-users-container">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: ADMIN ORDERS TABLE -->
+      <!-- ============================================== -->
+      <section id="view-admin-orders" style="display: none;">
+        <div class="dashboard-header-row">
+          <h2 class="section-title">My Orders</h2>
+        </div>
+        <div class="card-list" id="admin-orders-container">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW: ADMIN TRANSACTIONS TABLE -->
+      <!-- ============================================== -->
+      <section id="view-admin-txs" style="display: none;">
+        <div class="dashboard-header-row">
+          <h2 class="section-title">All Transactions</h2>
+        </div>
+        <div class="card-list" id="admin-txs-container">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- DEPOSIT/WITHDRAW FUND MODAL -->
+    <div class="modal-overlay" id="fund-modal" style="display: none;">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeFundModal()">×</button>
+        <h3 class="modal-title" id="fund-modal-title">Deposit Virtual Funds</h3>
+        <div class="form-group">
+          <label class="form-label">Amount ($)</label>
+          <input class="form-input" type="number" placeholder="Enter amount" id="fund-amount" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Payment Mode</label>
+          <select class="form-input" id="fund-payment-mode">
+            <option value="IMPS">IMPS</option>
+            <option value="net banking">net banking</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeFundModal()">Cancel</button>
+          <button class="btn-primary" id="fund-submit-btn" onclick="submitFundAction()">Deposit</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- --- JAVASCRIPT STATE ENGINE --- -->
+  <script>
+    // State definitions
+    let state = {
+      user: null, // logged-in user object
+      activeView: 'landing',
+      selectedSymbol: 'TSLA',
+      tradingAction: 'Buy', // Buy or Sell
+      watchlistSearch: '',
+      portfolioSearch: '',
+      fundModalType: 'Deposit' // Deposit or Withdraw
+    };
+
+    const STOCKS_DB = {
+      TSLA: { name: "Tesla, Inc.", symbol: "TSLA", type: "Common Stock", basePrice: 228.02, changePercent: -3.16 },
+      KVUE: { name: "Kenvue Inc.", symbol: "KVUE", type: "Common Stock", basePrice: 23.49, changePercent: -1.42 },
+      JNJ: { name: "Johnson & Johnson", symbol: "JNJ", type: "Common Stock", basePrice: 172.53, changePercent: -0.32 },
+      NIO: { name: "NIO Inc.", symbol: "NIO", type: "Depositary Receipt", basePrice: 11.18, changePercent: -3.63 },
+      AMC: { name: "AMC Entertainment Holdings, Inc.", symbol: "AMC", type: "Common Stock", basePrice: 3.68, changePercent: 1.90 },
+      NU: { name: "Nu Holdings Ltd.", symbol: "NU", type: "Common Stock", basePrice: 8.165, changePercent: -3.41 },
+      NVDA: { name: "NVIDIA Corporation", symbol: "NVDA", type: "Common Stock", basePrice: 174.98, changePercent: 1.45 }
+    };
+
+    const livePrices = {};
+    Object.keys(STOCKS_DB).forEach(sym => {
+      livePrices[sym] = {
+        price: STOCKS_DB[sym].basePrice,
+        changePercent: STOCKS_DB[sym].changePercent,
+        changeAmount: STOCKS_DB[sym].basePrice * (STOCKS_DB[sym].changePercent / 100)
+      };
+    });
+
+    // Prices ticks fluctuation
+    setInterval(() => {
+      Object.keys(livePrices).forEach(sym => {
+        const change = (Math.random() - 0.5) * 0.002;
+        livePrices[sym].price = parseFloat((livePrices[sym].price * (1 + change)).toFixed(4));
+        livePrices[sym].changeAmount = parseFloat((livePrices[sym].price - STOCKS_DB[sym].basePrice).toFixed(4));
+        livePrices[sym].changePercent = parseFloat(((livePrices[sym].changeAmount / STOCKS_DB[sym].basePrice) * 100).toFixed(2));
+      });
+      
+      // Update running values if active
+      if (state.user) {
+        renderTrendingSidebar();
+        if (state.activeView === 'dashboard') {
+          renderWatchlist();
+        } else if (state.activeView === 'trading') {
+          updateTradingTick();
+        } else if (state.activeView === 'portfolio') {
+          renderPortfolio();
+        }
+      }
+    }, 4000);
+
+    // Initial storage database sets
+    const db = {
+      getUsers: () => JSON.parse(localStorage.getItem('demo_users')),
+      setUsers: (users) => localStorage.setItem('demo_users', JSON.stringify(users)),
+      getWatchlist: () => JSON.parse(localStorage.getItem('demo_watchlist')) || [],
+      setWatchlist: (list) => localStorage.setItem('demo_watchlist', JSON.stringify(list)),
+      getOrders: () => JSON.parse(localStorage.getItem('demo_orders')) || [],
+      setOrders: (list) => localStorage.setItem('demo_orders', JSON.stringify(list)),
+      getTransactions: () => JSON.parse(localStorage.getItem('demo_transactions')) || [],
+      setTransactions: (list) => localStorage.setItem('demo_transactions', JSON.stringify(list)),
+      getPortfolio: () => JSON.parse(localStorage.getItem('demo_portfolio')) || [],
+      setPortfolio: (list) => localStorage.setItem('demo_portfolio', JSON.stringify(list)),
+    };
+
+    // Navigation function
+    function navigateTo(viewName) {
+      state.activeView = viewName;
+      
+      // Hide all sections
+      const views = [
+        'view-landing', 'view-dashboard', 'view-trading', 
+        'view-portfolio', 'view-history', 'view-profile',
+        'view-admin-users', 'view-admin-orders', 'view-admin-txs'
+      ];
+      views.forEach(v => {
+        document.getElementById(v).style.display = 'none';
+      });
+
+      // Show active view
+      document.getElementById('view-' + viewName).style.display = viewName === 'dashboard' ? 'grid' : (viewName === 'trading' ? 'grid' : 'block');
+
+      // Update Nav active classes
+      const links = document.querySelectorAll('.header-link');
+      links.forEach(l => l.classList.remove('active'));
+      const activeLink = Array.from(links).find(l => l.textContent.toLowerCase() === viewName.replace('admin-', '').replace('txs', 'transactions').replace('history', 'history').toLowerCase());
+      if (activeLink) activeLink.classList.add('active');
+
+      // Run specific rendering on page navigation
+      if (viewName === 'dashboard') {
+        renderTrendingSidebar();
+        renderWatchlist();
+      } else if (viewName === 'trading') {
+        renderTradingPage();
+      } else if (viewName === 'portfolio') {
+        renderPortfolio();
+      } else if (viewName === 'history') {
+        renderHistory();
+      } else if (viewName === 'profile') {
+        renderProfile();
+      } else if (viewName === 'admin-users') {
+        renderAdminUsers();
+      } else if (viewName === 'admin-orders') {
+        renderAdminOrders();
+      } else if (viewName === 'admin-txs') {
+        renderAdminTxs();
+      }
+    }
+
+    // Login action
+    function submitLogin() {
+      const email = document.getElementById('login-email').value;
+      const pass = document.getElementById('login-pass').value;
+      const users = db.getUsers();
+      const user = users.find(u => u.email === email && u.password === pass);
+      if (user) {
+        loginUser(user);
+      } else {
+        alert('Invalid email or password! Click the instant Demo buttons to enter.');
+      }
+    }
+
+    function launchDemo(roleType) {
+      const email = roleType === 'admin' ? 'admin@sbstocks.com' : 'hola@gmail.com';
+      const pass = 'password';
+      const user = db.getUsers().find(u => u.email === email && u.password === pass);
+      if (user) {
+        loginUser(user);
+      }
+    }
+
+    function loginUser(user) {
+      state.user = user;
+      document.getElementById('view-landing').style.display = 'none';
+      document.getElementById('main-header').style.display = 'flex';
+      document.getElementById('demo-banner').style.display = 'flex';
+      
+      // Update logo & Navbar links based on role
+      const isAdm = user.role === 'admin';
+      document.getElementById('logo-text').textContent = isAdm ? 'SB Stocks (Admin)' : 'SB Stocks';
+      
+      const navLinks = document.getElementById('nav-links');
+      if (isAdm) {
+        navLinks.innerHTML = `
+          <span class="header-link active" onclick="navigateTo('admin-users')">Users</span>
+          <span class="header-link" onclick="navigateTo('admin-orders')">Orders</span>
+          <span class="header-link" onclick="navigateTo('admin-txs')">Transactions</span>
+        `;
+        navigateTo('admin-users');
+      } else {
+        navLinks.innerHTML = `
+          <span class="header-link active" onclick="navigateTo('dashboard')">Home</span>
+          <span class="header-link" onclick="navigateTo('portfolio')">Portfolio</span>
+          <span class="header-link" onclick="navigateTo('history')">History</span>
+          <span class="header-link" onclick="navigateTo('profile')">Profile</span>
+        `;
+        navigateTo('dashboard');
+      }
+    }
+
+    function exitDemoMode() {
+      state.user = null;
+      document.getElementById('main-header').style.display = 'none';
+      document.getElementById('demo-banner').style.display = 'none';
+      navigateTo('landing');
+    }
+
+    // --- VIEW RENDERINGS ---
+
+    // Dashboard Trending Sidebar
+    function renderTrendingSidebar() {
+      const container = document.getElementById('trending-list-container');
+      container.innerHTML = '';
+      const trendingSymbols = ['TSLA', 'KVUE', 'JNJ', 'NIO', 'AMC', 'NU'];
+
+      trendingSymbols.forEach(sym => {
+        const live = livePrices[sym];
+        const pos = live.changePercent >= 0;
+        
+        const card = document.createElement('div');
+        card.className = 'stock-card';
+        card.onclick = () => {
+          state.selectedSymbol = sym;
+          navigateTo('trading');
+        };
+
+        card.innerHTML = `
+          <div class="stock-info">
+            <span class="stock-card-name">${STOCKS_DB[sym].name}</span>
+            <span class="stock-card-symbol">${sym}</span>
+          </div>
+          <div style="text-align: right;">
+            <span class="stock-card-price">$ ${live.price.toFixed(2)}</span>
+            <span class="stock-card-change ${pos ? 'positive' : 'negative'}" style="display: block;">
+              ${pos ? '+' : ''}${live.changePercent.toFixed(2)}%
+            </span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Watchlist List
+    function onSearchWatchlist(val) {
+      state.watchlistSearch = val;
+      renderWatchlist();
+    }
+
+    function renderWatchlist() {
+      const container = document.getElementById('watchlist-cards-container');
+      container.innerHTML = '';
+      
+      const query = state.watchlistSearch.toUpperCase();
+      document.getElementById('watchlist-title').textContent = query ? 'Search Results' : 'Watchlist';
+
+      if (query) {
+        // Show filtered stocks from STOCKS_DB
+        const matches = Object.keys(STOCKS_DB).filter(sym => sym.includes(query) || STOCKS_DB[sym].name.toUpperCase().includes(query));
+        
+        if (matches.length > 0) {
+          matches.forEach(sym => {
+            const live = livePrices[sym];
+            const wlist = db.getWatchlist().filter(w => w.userId === state.user.id);
+            const isWatched = wlist.some(w => w.symbol === sym);
+
+            const card = document.createElement('div');
+            card.className = 'watchlist-card';
+            card.innerHTML = `
+              <span class="nasdaq-badge">NASDAQ</span>
+              <div class="watchlist-details" style="flex: 1; padding-left: 2rem;">
+                <span class="watchlist-label">Stock name</span>
+                <span class="watchlist-val">${STOCKS_DB[sym].name}</span>
+              </div>
+              <div class="watchlist-details" style="width: 80px;">
+                <span class="watchlist-label">Symbol</span>
+                <span class="watchlist-val symbol">${sym}</span>
+              </div>
+              <div class="watchlist-details" style="width: 100px;">
+                <span class="watchlist-label">Price</span>
+                <span class="watchlist-val price">$ ${live.price.toFixed(2)}</span>
+              </div>
+              <div class="watchlist-actions" style="display: flex; gap: 0.5rem;">
+                <button class="btn-secondary" onclick="toggleWatchlist('${sym}')" style="min-width: 90px;">
+                  ${isWatched ? 'Watched' : 'Watch'}
+                </button>
+                <button class="view-chart-btn" onclick="viewStockChart('${sym}')">View Chart</button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        } else {
+          container.innerHTML = `<div class="empty-state">No matching stocks found for "${query}"</div>`;
+        }
+      } else {
+        // Show saved Watchlist
+        const wlist = db.getWatchlist().filter(w => w.userId === state.user.id);
+        if (wlist.length > 0) {
+          wlist.forEach(item => {
+            const sym = item.symbol;
+            const live = livePrices[sym] || { price: 0 };
+            const card = document.createElement('div');
+            card.className = 'watchlist-card';
+            card.innerHTML = `
+              <span class="nasdaq-badge">NASDAQ</span>
+              <div class="watchlist-details" style="flex: 1; padding-left: 2rem;">
+                <span class="watchlist-label">Stock name</span>
+                <span class="watchlist-val">${STOCKS_DB[sym]?.name || 'Unknown'}</span>
+              </div>
+              <div class="watchlist-details" style="width: 80px;">
+                <span class="watchlist-label">Symbol</span>
+                <span class="watchlist-val symbol">${sym}</span>
+              </div>
+              <div class="watchlist-details" style="width: 120px;">
+                <span class="watchlist-label">Stock Type</span>
+                <span class="watchlist-val" style="font-size: 0.8rem;">${STOCKS_DB[sym]?.type || 'Common Stock'}</span>
+              </div>
+              <div class="watchlist-actions" style="display: flex; gap: 0.6rem; align-items: center;">
+                <button class="view-chart-btn" onclick="viewStockChart('${sym}')">View Chart</button>
+                <button onclick="toggleWatchlist('${sym}')" style="border: none; background: none; color: #a0aec0; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;">🗑️</button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        } else {
+          container.innerHTML = `<div class="empty-state">Your watchlist is empty. Enter a stock symbol (e.g. TSLA, NVDA) in the search box above to watch.</div>`;
+        }
+      }
+    }
+
+    function toggleWatchlist(sym) {
+      let wlist = db.getWatchlist();
+      const userWlist = wlist.filter(w => w.userId === state.user.id);
+      const isWatched = userWlist.some(w => w.symbol === sym);
+      
+      if (isWatched) {
+        wlist = wlist.filter(w => !(w.userId === state.user.id && w.symbol === sym));
+      } else {
+        wlist.push({ userId: state.user.id, symbol: sym });
+      }
+      db.setWatchlist(wlist);
+      renderWatchlist();
+    }
+
+    function viewStockChart(sym) {
+      state.selectedSymbol = sym;
+      navigateTo('trading');
+    }
+
+    // --- TRADING DETAIL & CANVAS CHART ---
+    let chartTooltipTimeout = null;
+
+    function renderTradingPage() {
+      const sym = state.selectedSymbol;
+      document.getElementById('trading-symbol-header').textContent = sym + ' NASDAQ';
+      
+      const live = livePrices[sym];
+      document.getElementById('action-buy-tab').textContent = `Buy @ $ ${live.price.toFixed(2)}`;
+      document.getElementById('action-sell-tab').textContent = `Sell @ $ ${live.price.toFixed(2)}`;
+      
+      setTradingAction('Buy');
+      document.getElementById('trade-qty').value = '0';
+      document.getElementById('trade-total-price').value = '$ 0.00';
+
+      drawStockCanvasChart();
+    }
+
+    function updateTradingTick() {
+      const sym = state.selectedSymbol;
+      const live = livePrices[sym];
+      document.getElementById('action-buy-tab').textContent = `Buy @ $ ${live.price.toFixed(2)}`;
+      document.getElementById('action-sell-tab').textContent = `Sell @ $ ${live.price.toFixed(2)}`;
+      
+      const qty = parseInt(document.getElementById('trade-qty').value) || 0;
+      document.getElementById('trade-total-price').value = `$ ${(qty * live.price).toFixed(2)}`;
+    }
+
+    function setTradingAction(action) {
+      state.tradingAction = action;
+      const buyTab = document.getElementById('action-buy-tab');
+      const sellTab = document.getElementById('action-sell-tab');
+      const submitBtn = document.getElementById('trade-submit-btn');
+
+      if (action === 'Buy') {
+        buyTab.classList.add('active');
+        sellTab.classList.remove('active');
+        submitBtn.className = 'btn-trade-execute buy';
+        submitBtn.textContent = 'Buy now';
+      } else {
+        buyTab.classList.remove('active');
+        sellTab.classList.add('active');
+        submitBtn.className = 'btn-trade-execute sell';
+        submitBtn.textContent = 'Sell now';
+      }
+    }
+
+    function calculateTradeTotal(val) {
+      const qty = parseInt(val) || 0;
+      const live = livePrices[state.selectedSymbol];
+      document.getElementById('trade-total-price').value = `$ ${(qty * live.price).toFixed(2)}`;
+    }
+
+    function submitTradeOrder() {
+      const qty = parseInt(document.getElementById('trade-qty').value) || 0;
+      const type = document.getElementById('trade-product-type').value;
+      handleOrder(state.tradingAction, qty, type);
+      
+      // Reset form
+      document.getElementById('trade-qty').value = '0';
+      document.getElementById('trade-total-price').value = '$ 0.00';
+    }
+
+    function drawStockCanvasChart() {
+      const canvas = document.getElementById('stock-canvas');
+      const container = canvas.parentElement;
+      const width = container.offsetWidth;
+      const height = container.offsetHeight;
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d');
+      const data = getDemoHistory(state.selectedSymbol);
+
+      ctx.fillStyle = '#fafbfc';
+      ctx.fillRect(0, 0, width, height);
+
+      const paddingLeft = 10;
+      const paddingRight = 70;
+      const paddingTop = 30;
+      const paddingBottom = 30;
+      const chartWidth = width - paddingLeft - paddingRight;
+      const chartHeight = height - paddingTop - paddingBottom;
+
+      const maxVal = Math.max(...data.map(d => d.high));
+      const minVal = Math.min(...data.map(d => d.low));
+      const valRange = maxVal - minVal;
+      const yMax = maxVal + valRange * 0.1;
+      const yMin = minVal - valRange * 0.1;
+      const yRange = yMax - yMin;
+
+      const scaleY = (val) => paddingTop + chartHeight * (1 - (val - yMin) / yRange);
+
+      // Draw Grid Lines & Labels
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#718096';
+      ctx.font = '10px Inter, sans-serif';
+      
+      for (let i = 0; i <= 4; i++) {
+        const val = yMin + (yRange / 4) * i;
+        const y = scaleY(val);
+        ctx.beginPath();
+        ctx.moveTo(paddingLeft, y);
+        ctx.lineTo(paddingLeft + chartWidth, y);
+        ctx.stroke();
+        ctx.fillText(val.toFixed(2), paddingLeft + chartWidth + 10, y + 4);
+      }
+
+      // Draw Candlesticks
+      const colSpacing = chartWidth / data.length;
+      const candleWidth = colSpacing * 0.7;
+
+      data.forEach((d, idx) => {
+        const x = paddingLeft + idx * colSpacing + colSpacing / 2;
+        const yOpen = scaleY(d.open);
+        const yClose = scaleY(d.close);
+        const yHigh = scaleY(d.high);
+        const yLow = scaleY(d.low);
+        const isGreen = d.close >= d.open;
+        const color = isGreen ? '#10b981' : '#ef4444';
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x, yHigh);
+        ctx.lineTo(x, yLow);
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        const rHeight = Math.max(Math.abs(yClose - yOpen), 2);
+        ctx.fillRect(x - candleWidth / 2, Math.min(yOpen, yClose), candleWidth, rHeight);
+      });
+
+      // Outline border
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeRect(paddingLeft, paddingTop, chartWidth, chartHeight);
+
+      // Handle hover tooltip binding
+      canvas.onmousemove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        
+        const idx = Math.floor((mouseX - paddingLeft) / colSpacing);
+        const tooltip = document.getElementById('chart-tooltip');
+
+        if (idx >= 0 && idx < data.length) {
+          const d = data[idx];
+          tooltip.style.display = 'block';
+          tooltip.style.left = Math.min(mouseX + 15, width - 150) + 'px';
+          tooltip.style.top = Math.max(mouseY - 90, 10) + 'px';
+          tooltip.innerHTML = `
+            <div style="font-weight: 700; margin-bottom: 0.2rem; color: #1e293b;">Time: ${d.time}</div>
+            <div>Open: ${d.open.toFixed(2)}</div>
+            <div>High: ${d.high.toFixed(2)}</div>
+            <div>Low: ${d.low.toFixed(2)}</div>
+            <div>Close: ${d.close.toFixed(2)}</div>
+          `;
+          
+          // Draw dashed guidelines
+          drawStockCanvasChart(); // redraw clean
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          const targetX = paddingLeft + idx * colSpacing + colSpacing / 2;
+          ctx.moveTo(targetX, paddingTop);
+          ctx.lineTo(targetX, paddingTop + chartHeight);
+          ctx.moveTo(paddingLeft, scaleY(d.close));
+          ctx.lineTo(paddingLeft + chartWidth, scaleY(d.close));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          tooltip.style.display = 'none';
+        }
+      };
+
+      canvas.onmouseleave = () => {
+        document.getElementById('chart-tooltip').style.display = 'none';
+        drawStockCanvasChart(); // redraw without guidelines
+      };
+    }
+
+    // --- PORTFOLIO PAGE ---
+    function onSearchPortfolio(val) {
+      state.portfolioSearch = val;
+      renderPortfolio();
+    }
+
+    function renderPortfolio() {
+      const container = document.getElementById('portfolio-cards-container');
+      container.innerHTML = '';
+      
+      const portfolio = db.getPortfolio().filter(p => p.userId === state.user.id);
+      const query = state.portfolioSearch.toUpperCase();
+
+      const filtered = portfolio.filter(item => 
+        item.symbol.includes(query) || item.stockName.toUpperCase().includes(query)
+      );
+
+      let totalVal = 0;
+
+      if (filtered.length > 0) {
+        filtered.forEach(item => {
+          const live = livePrices[item.symbol] || { price: item.avgPrice };
+          const itemVal = live.price * item.quantity;
+          totalVal += itemVal;
+
+          const card = document.createElement('div');
+          card.className = 'watchlist-card';
+          card.innerHTML = `
+            <span class="nasdaq-badge">NASDAQ</span>
+            <div class="watchlist-details" style="flex: 1; padding-left: 2rem;">
+              <span class="watchlist-label">Stock name</span>
+              <span class="watchlist-val">${item.stockName}</span>
+            </div>
+            <div class="watchlist-details" style="width: 80px;">
+              <span class="watchlist-label">Symbol</span>
+              <span class="watchlist-val symbol">${item.symbol}</span>
+            </div>
+            <div class="watchlist-details" style="width: 80px;">
+              <span class="watchlist-label">Stocks</span>
+              <span class="watchlist-val" style="fontWeight: 600;">${item.quantity}</span>
+            </div>
+            <div class="watchlist-details" style="width: 100px;">
+              <span class="watchlist-label">stock price</span>
+              <span class="watchlist-val price">$ ${live.price.toFixed(2)}</span>
+            </div>
+            <div class="watchlist-details" style="width: 110px;">
+              <span class="watchlist-label">Total value</span>
+              <span class="watchlist-val price" style="color: #0f62ac; font-weight: 700;">$ ${itemVal.toFixed(2)}</span>
+            </div>
+            <div>
+              <button class="view-chart-btn" onclick="viewStockChart('${item.symbol}')">View Chart</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = `<div class="empty-state">No holdings found. Place a Buy order in Home dashboard or Trending stocks sidebar to trade.</div>`;
+      }
+
+      document.getElementById('portfolio-total-value').textContent = `$ ${totalVal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+    }
+
+    // --- HISTORY PAGE ---
+    function renderHistory() {
+      const container = document.getElementById('history-cards-container');
+      container.innerHTML = '';
+
+      const orders = db.getOrders().filter(o => o.userId === state.user.id || o.userId?._id === state.user.id);
+
+      if (orders.length > 0) {
+        orders.forEach(order => {
+          const card = document.createElement('div');
+          card.className = 'watchlist-card';
+          card.innerHTML = `
+            <span class="nasdaq-badge" style="background-color: #edf2f7; color: #4a5568;">${order.orderType}</span>
+            <div class="watchlist-details" style="flex: 1; padding-left: 2rem;">
+              <span class="watchlist-label">Stock name</span>
+              <span class="watchlist-val">${order.stockName}</span>
+            </div>
+            <div class="watchlist-details" style="width: 80px;">
+              <span class="watchlist-label">Symbol</span>
+              <span class="watchlist-val symbol">${order.symbol}</span>
+            </div>
+            <div class="watchlist-details" style="width: 100px;">
+              <span class="watchlist-label">Order type</span>
+              <span class="watchlist-val" style="fontWeight: 600; color: ${order.action === 'Buy' ? '#10b981' : '#ef4444'};">${order.action}</span>
+            </div>
+            <div class="watchlist-details" style="width: 80px;">
+              <span class="watchlist-label">Stocks</span>
+              <span class="watchlist-val" style="fontWeight: 600;">${order.quantity}</span>
+            </div>
+            <div class="watchlist-details" style="width: 100px;">
+              <span class="watchlist-label">order price</span>
+              <span class="watchlist-val price">$ ${order.price.toFixed(2)}</span>
+            </div>
+            <div class="watchlist-details" style="width: 110px;">
+              <span class="watchlist-label">order total value</span>
+              <span class="watchlist-val price" style="fontWeight: 700;">$ ${order.totalValue.toFixed(2)}</span>
+            </div>
+            <div class="watchlist-details" style="width: 100px;">
+              <span class="watchlist-label">order status</span>
+              <span class="watchlist-val" style="color: #2e7d32; font-weight: 700;">${order.status}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = `<div class="empty-state">No transaction logs in your order history.</div>`;
+      }
+    }
+
+    // --- PROFILE PAGE ---
+    function renderProfile() {
+      document.getElementById('profile-username').textContent = state.user.username;
+      document.getElementById('profile-balance').textContent = `$ ${state.user.balance.toFixed(2)}`;
+
+      const container = document.getElementById('profile-txs-container');
+      container.innerHTML = '';
+
+      const txs = db.getTransactions().filter(t => t.userId === state.user.id);
+      if (txs.length > 0) {
+        txs.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'transaction-card';
+          card.innerHTML = `
+            <div>
+              <div class="watchlist-label">Amount</div>
+              <div class="watchlist-val price" style="fontWeight: 700;">$ ${t.amount.toFixed(2)}</div>
+            </div>
+            <div>
+              <div class="watchlist-label">Action</div>
+              <div class="watchlist-val" style="color: ${t.action === 'Deposit' ? '#2e7d32' : '#d32f2f'}; fontWeight: 700;">${t.action}</div>
+            </div>
+            <div>
+              <div class="watchlist-label">Payment mode</div>
+              <div class="watchlist-val">${t.paymentMode}</div>
+            </div>
+            <div>
+              <div class="watchlist-label">Time</div>
+              <div class="watchlist-val" style="color: #718096; font-size: 0.8rem;">${new Date(t.createdAt).toLocaleString()}</div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = `<div class="empty-state">No deposit or withdrawal transactions.</div>`;
+      }
+    }
+
+    function openFundModal(type) {
+      state.fundModalType = type;
+      document.getElementById('fund-modal-title').textContent = type + ' Virtual Funds';
+      document.getElementById('fund-submit-btn').textContent = type;
+      document.getElementById('fund-submit-btn').style.backgroundColor = type === 'Deposit' ? '#3b5bdb' : '#d32f2f';
+      document.getElementById('fund-amount').value = '';
+      document.getElementById('fund-modal').style.display = 'flex';
+    }
+
+    function closeFundModal() {
+      document.getElementById('fund-modal').style.display = 'none';
+    }
+
+    function submitFundAction() {
+      const amt = parseFloat(document.getElementById('fund-amount').value);
+      const mode = document.getElementById('fund-payment-mode').value;
+
+      if (isNaN(amt) || amt <= 0) {
+        alert('Please enter a valid amount');
+        return;
+      }
+
+      const users = db.getUsers();
+      const userIdx = users.findIndex(u => u.id === state.user.id);
+
+      if (state.fundModalType === 'Withdraw' && state.user.balance < amt) {
+        alert('Insufficient balance to withdraw');
+        return;
+      }
+
+      if (state.fundModalType === 'Deposit') {
+        state.user.balance += amt;
+      } else {
+        state.user.balance -= amt;
+      }
+
+      users[userIdx].balance = state.user.balance;
+      db.setUsers(users);
+
+      const txs = db.getTransactions();
+      txs.unshift({
+        _id: 'tx_' + Math.random().toString(36).substr(2, 9),
+        userId: state.user.id,
+        amount: amt,
+        action: state.fundModalType,
+        paymentMode: mode,
+        createdAt: new Date().toISOString()
+      });
+      db.setTransactions(txs);
+
+      closeFundModal();
+      renderProfile();
+    }
+
+    // --- ADMIN VIEWS ---
+    function renderAdminUsers() {
+      const container = document.getElementById('admin-users-container');
+      container.innerHTML = '';
+
+      const users = db.getUsers().filter(u => u.role !== 'admin');
+      users.forEach(u => {
+        const card = document.createElement('div');
+        card.className = 'admin-card users';
+        card.innerHTML = `
+          <div>
+            <span class="admin-label">User id </span>
+            <span class="admin-val id-link">${u.id}</span>
+          </div>
+          <div>
+            <span class="admin-label">Username </span>
+            <span class="admin-val bold" style="color: #0f62ac;">${u.username}</span>
+          </div>
+          <div>
+            <span class="admin-label">Email </span>
+            <span class="admin-val">${u.email}</span>
+          </div>
+          <div>
+            <span class="admin-label">Balance </span>
+            <span class="admin-val bold" style="color: #2e7d32;">${u.balance.toFixed(2)}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('admin-orders-container');
+      container.innerHTML = '';
+
+      const orders = db.getOrders();
+      if (orders.length > 0) {
+        orders.forEach(order => {
+          const card = document.createElement('div');
+          card.className = 'admin-card orders';
+          card.innerHTML = `
+            <div>
+              <div class="admin-label">UserId</div>
+              <div class="admin-val id-link">${order.userId?._id || order.userId}</div>
+            </div>
+            <div>
+              <div class="admin-label">Order Type</div>
+              <div class="admin-val">${order.orderType}</div>
+            </div>
+            <div>
+              <div class="admin-label">Stock name</div>
+              <div class="admin-val" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;">${order.stockName}</div>
+            </div>
+            <div>
+              <div class="admin-label">Symbol</div>
+              <div class="admin-val symbol">${order.symbol}</div>
+            </div>
+            <div>
+              <div class="admin-label">Order type</div>
+              <div class="admin-val" style="color: ${order.action === 'Buy' ? '#10b981' : '#ef4444'};">${order.action}</div>
+            </div>
+            <div>
+              <div class="admin-label">Stocks</div>
+              <div class="admin-val">${order.quantity}</div>
+            </div>
+            <div>
+              <div class="admin-label">order price</div>
+              <div class="admin-val">$ ${order.price.toFixed(2)}</div>
+            </div>
+            <div>
+              <div class="admin-label">order total value</div>
+              <div class="admin-val" style="color: #0f62ac;">$ ${order.totalValue.toFixed(2)}</div>
+            </div>
+            <div>
+              <div class="admin-label">order status</div>
+              <div class="admin-val" style="color: #2e7d32; font-weight: 700;">${order.status}</div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = `<div class="empty-state">No orders placed in the system.</div>`;
+      }
+    }
+
+    function renderAdminTxs() {
+      const container = document.getElementById('admin-txs-container');
+      container.innerHTML = '';
+
+      const txs = db.getTransactions();
+      const users = db.getUsers();
+
+      if (txs.length > 0) {
+        txs.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'admin-card transactions';
+          card.innerHTML = `
+            <div>
+              <span class="admin-label">UserId </span>
+              <span class="admin-val id-link">${t.userId}</span>
+            </div>
+            <div>
+              <span class="admin-label">Amount </span>
+              <span class="admin-val bold">$ ${t.amount.toFixed(2)}</span>
+            </div>
+            <div>
+              <span class="admin-label">Action </span>
+              <span class="admin-val" style="color: ${t.action === 'Deposit' ? '#2e7d32' : '#d32f2f'};">${t.action}</span>
+            </div>
+            <div>
+              <span class="admin-label">Payment mode </span>
+              <span class="admin-val">${t.paymentMode}</span>
+            </div>
+            <div>
+              <span class="admin-label">Time </span>
+              <span class="admin-val" style="color: #718096; font-size: 0.8rem;">${new Date(t.createdAt).toLocaleString()}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = `<div class="empty-state">No deposits or withdrawals logged.</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
